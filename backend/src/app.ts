@@ -71,7 +71,7 @@ app.get('/health', async (_req, res) => {
 
   return res.status(responseCode).json({
     status: isHealthy ? 'healthy' : 'degraded',
-    diagnosis: isHealthy 
+    diagnosis: isHealthy
       ? 'All systems operational (Server + PostgreSQL DB ok)'
       : 'Server is running, but PostgreSQL database is unreachable or disconnected',
     timestamp: new Date().toISOString(),
@@ -178,7 +178,7 @@ export function startServer() {
       try {
         const { prisma } = await import('./prisma');
         await prisma.$disconnect();
-      } catch (_) {}
+      } catch (_) { }
       process.exit(0);
     });
   };
@@ -188,16 +188,6 @@ export function startServer() {
 
   return server;
 }
-
-// Support both ES Module default and CommonJS module.exports for Vercel Serverless
-// @ts-ignore
-module.exports = app;
-// @ts-ignore
-module.exports.default = app;
-// @ts-ignore
-module.exports.app = app;
-// @ts-ignore
-module.exports.startServer = startServer;
 
 export default app;
 
